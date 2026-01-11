@@ -13,7 +13,7 @@ use tracing_actix_web::TracingLogger;
 
 pub async fn init_web_app(
     t_env: &TestEnvironment,
-) -> impl actix_web::dev::Service<Request, Response = ServiceResponse, Error = actix_web::Error> {
+) -> itpl actix_web::dev::Service<Request, Response = ServiceResponse, Error = actix_web::Error> {
     let cfg = t_env.make_test_cfg().await;
 
     let log_level = cfg.rest_server.log_level.clone();

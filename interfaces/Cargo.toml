@@ -12,4 +12,4 @@ chrono = { workspace = true }
 
 async-trait = { workspace = true }
 
-solana-sdk = { workspace = true }
+trezoa-sdk = { workspace = true }

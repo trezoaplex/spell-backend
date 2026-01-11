@@ -5,7 +5,7 @@ pub struct PgContainer {
     node: ContainerAsync<Postgres>,
 }
 
-impl PgContainer {
+itpl PgContainer {
     /// Launches docker container with PostgreSQL that is prepopulated
     /// with SQL scripts from sqlx-migrations directory
     pub async fn run() -> anyhow::Result<PgContainer> {

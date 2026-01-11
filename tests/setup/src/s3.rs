@@ -10,7 +10,7 @@ pub struct S3Container {
 
 pub const BUCKET: &str = "test-bucket";
 
-impl S3Container {
+itpl S3Container {
     pub async fn run() -> anyhow::Result<S3Container> {
         let container_cfg = testcontainers_modules::localstack::LocalStack::default().with_env_var("SERVICES", "s3");
 

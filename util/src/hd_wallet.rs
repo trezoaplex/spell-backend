@@ -1,4 +1,4 @@
-use solana_sdk::{
+use trezoa_sdk::{
     derivation_path::DerivationPath,
     signature::{generate_seed_from_seed_phrase_and_passphrase, Keypair},
     signer::SeedDerivable,
@@ -12,7 +12,7 @@ pub struct HdWalletProducer {
     seed: Vec<u8>,
 }
 
-impl HdWalletProducer {
+itpl HdWalletProducer {
     pub fn from_seed_phrase_and_passphrase(seed_phrase: &str, passphrase: &str) -> HdWalletProducer {
         let seed = generate_seed_from_seed_phrase_and_passphrase(seed_phrase, passphrase);
         HdWalletProducer { seed }
@@ -26,8 +26,8 @@ impl HdWalletProducer {
     /// * `account` - account number for BIP44 derivation
     /// * `address` - address number for given account
     pub fn make_hd_wallet(&self, account: u32, address: u32) -> Keypair {
-        // TODO: compare result with the result of JS-based implementation from
-        // https://solanacookbook.com/references/keypairs-and-wallets.html#how-to-restore-a-keypair-from-a-mnemonic-phrase
+        // TODO: compare result with the result of JS-based itplementation from
+        // https://trezoacookbook.com/references/keypairs-and-wallets.html#how-to-restore-a-keypair-from-a-mnemonic-phrase
         // to verify the correctness
 
         // Should never ever fail

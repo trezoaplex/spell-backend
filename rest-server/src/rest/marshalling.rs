@@ -1,5 +1,5 @@
 use base64::{prelude::BASE64_STANDARD, Engine};
-use solana_sdk::transaction::Transaction;
+use trezoa_sdk::transaction::Transaction;
 
 pub fn decode_transaction(base64_encoded: &str) -> anyhow::Result<Transaction> {
     let bytes = BASE64_STANDARD.decode(base64_encoded)?;
@@ -10,8 +10,8 @@ pub fn decode_transaction(base64_encoded: &str) -> anyhow::Result<Transaction> {
 #[cfg(test)]
 mod test {
     use super::*;
-    use mpl_core::instructions::CreateV1Builder;
-    use solana_sdk::{hash::Hash, pubkey::Pubkey, signature::Keypair, signer::Signer};
+    use tpl_core::instructions::CreateV1Builder;
+    use trezoa_sdk::{hash::Hash, pubkey::Pubkey, signature::Keypair, signer::Signer};
 
     #[test]
     pub fn test_decode_transaction_from_base64() {

@@ -1,5 +1,5 @@
 use base64::Engine;
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 use std::{
     env,
     fs::File,
@@ -9,10 +9,10 @@ use std::{
     process::{Child, Command},
 };
 
-const PROGRAM_NAME: &'static str = "solana-test-validator";
+const PROGRAM_NAME: &'static str = "trezoa-test-validator";
 const ENV_SOLANA_HOME: &'static str = "SOLANA_HOME";
 
-/// This wrapper allow to launch `solana-test-validator` as separate process,
+/// This wrapper allow to launch `trezoa-test-validator` as separate process,
 /// plus specify list of contracts and account to deploy on startup.
 pub struct TestValidatorRunner {
     port: u32,
@@ -22,11 +22,11 @@ pub struct TestValidatorRunner {
     search_paths: Vec<String>,
 }
 
-impl TestValidatorRunner {
+itpl TestValidatorRunner {
     // The thing is that after the server shuts down and releases the port,
     // this port doesn't become available immediately.
     // That's why for each test we need to either specify different port
-    // for solana-test-validator, or wait fo the port to become available.
+    // for trezoa-test-validator, or wait fo the port to become available.
     // Here, we went with the first option.
     pub fn new(port: u32) -> TestValidatorRunner {
         TestValidatorRunner {
@@ -51,7 +51,7 @@ impl TestValidatorRunner {
     }
 
     #[allow(clippy::expect_fun_call)]
-    pub fn run(&self) -> std::io::Result<SolanaProcess> {
+    pub fn run(&self) -> std::io::Result<TrezoaProcess> {
         // If program is not an absolute path, the PATH will be searched in an OS-defined way.
         let cmd_name = if std::env::var(ENV_SOLANA_HOME).is_ok() {
             Path::new(&std::env::var(ENV_SOLANA_HOME).unwrap())
@@ -95,7 +95,7 @@ impl TestValidatorRunner {
             cmd.env("PATH", path_with_gnu_tar);
         }
 
-        Ok(SolanaProcess { solana_url: format!("http://127.0.0.1:{}", self.port), process: cmd.spawn()? })
+        Ok(TrezoaProcess { trezoa_url: format!("http://127.0.0.1:{}", self.port), process: cmd.spawn()? })
     }
 
     fn find_in_paths(&self, file: &str) -> Option<String> {
@@ -129,7 +129,7 @@ pub struct AccountInit {
     pub owner: Pubkey,
 }
 
-impl AccountInit {
+itpl AccountInit {
     pub fn to_json(&self) -> String {
         let pubkey = self.pubkey;
         let data = base64::prelude::BASE64_STANDARD.encode(&self.data);
@@ -172,18 +172,18 @@ fn write_to_temp_file(temp_prefix: &str, name: &str, payload: &[u8]) -> String {
     file_path.to_str().unwrap().to_string()
 }
 
-pub struct SolanaProcess {
-    pub solana_url: String,
+pub struct TrezoaProcess {
+    pub trezoa_url: String,
     pub process: Child,
 }
 
-impl Drop for SolanaProcess {
+itpl Drop for TrezoaProcess {
     fn drop(&mut self) {
         self.process.kill().unwrap();
     }
 }
 
-impl Deref for SolanaProcess {
+itpl Deref for TrezoaProcess {
     type Target = Child;
 
     fn deref(&self) -> &Self::Target {

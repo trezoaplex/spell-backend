@@ -20,7 +20,7 @@ pub struct L2StoragePg {
 }
 
 #[async_trait::async_trait]
-impl L2Storage for L2StoragePg {
+itpl L2Storage for L2StoragePg {
     async fn save(&self, asset: &L2Asset) -> anyhow::Result<()> {
         let mut query_builder = QueryBuilder::new(
             r#"
@@ -248,7 +248,7 @@ impl L2Storage for L2StoragePg {
     }
 }
 
-impl L2StoragePg {
+itpl L2StoragePg {
     const LOGGING_INTERVAL_FOR_POOL_STATUS_IN_TESTS: Duration = Duration::from_secs(5);
 
     pub async fn new_from_cfg(cfg: &DatabaseCfg) -> anyhow::Result<L2StoragePg> {
@@ -290,7 +290,7 @@ impl L2StoragePg {
         }
     }
 
-    async fn finalize_mint_of_l2_asset(asset_pubkey: &PublicKey, executor: impl PgExecutor<'_>) -> anyhow::Result<()> {
+    async fn finalize_mint_of_l2_asset(asset_pubkey: &PublicKey, executor: itpl PgExecutor<'_>) -> anyhow::Result<()> {
         QueryBuilder::new(
             r#"
             UPDATE l2_assets_v1
@@ -308,7 +308,7 @@ impl L2StoragePg {
 
     async fn finalize_mint_of_asset_minting_status(
         asset_pubkey: &PublicKey,
-        executor: impl PgExecutor<'_>,
+        executor: itpl PgExecutor<'_>,
     ) -> anyhow::Result<()> {
         QueryBuilder::new(
             r#"
@@ -325,7 +325,7 @@ impl L2StoragePg {
         Ok(())
     }
 
-    async fn cancel_l2_minting(asset_pubkey: &PublicKey, executor: impl PgExecutor<'_>) -> anyhow::Result<()> {
+    async fn cancel_l2_minting(asset_pubkey: &PublicKey, executor: itpl PgExecutor<'_>) -> anyhow::Result<()> {
         QueryBuilder::new(
             r#"
                     UPDATE l2_assets_v1
@@ -341,7 +341,7 @@ impl L2StoragePg {
         Ok(())
     }
 
-    async fn cancel_l1_minting(asset_pubkey: &PublicKey, executor: impl PgExecutor<'_>) -> anyhow::Result<()> {
+    async fn cancel_l1_minting(asset_pubkey: &PublicKey, executor: itpl PgExecutor<'_>) -> anyhow::Result<()> {
         QueryBuilder::new(
             r#"
                     UPDATE asset_minting_status
@@ -357,7 +357,7 @@ impl L2StoragePg {
         Ok(())
     }
 
-    async fn find_l1_asset_signature(asset_pubkey: &PublicKey, executor: impl PgExecutor<'_>) -> Option<Vec<u8>> {
+    async fn find_l1_asset_signature(asset_pubkey: &PublicKey, executor: itpl PgExecutor<'_>) -> Option<Vec<u8>> {
         QueryBuilder::new(
             r#"
             SELECT
@@ -376,7 +376,7 @@ impl L2StoragePg {
 
     async fn get_asset_mint_status(
         asset_pubkey: &PublicKey,
-        executor: impl PgExecutor<'_>,
+        executor: itpl PgExecutor<'_>,
     ) -> anyhow::Result<AssetMintStatus> {
         let state_row = QueryBuilder::new(
             r#"
@@ -395,7 +395,7 @@ impl L2StoragePg {
     }
 
     async fn get_pubkeys_and_signatures_of_assets_in_minting_status(
-        executor: impl PgExecutor<'_>,
+        executor: itpl PgExecutor<'_>,
     ) -> anyhow::Result<Vec<(PublicKey, Vec<u8>)>> {
         let res = query(
             r#"
@@ -612,7 +612,7 @@ enum AssetMintStatus {
     L1_SOLANA,
 }
 
-impl Into<EntityAssetMintStatus> for AssetMintStatus {
+itpl Into<EntityAssetMintStatus> for AssetMintStatus {
     fn into(self) -> EntityAssetMintStatus {
         match self {
             Self::L2 => EntityAssetMintStatus::L2,
@@ -628,7 +628,7 @@ struct Bip44Row {
 }
 
 #[async_trait::async_trait]
-impl Bip44DerivationSequence for L2StoragePg {
+itpl Bip44DerivationSequence for L2StoragePg {
     async fn next_account_and_address(&self) -> anyhow::Result<DerivationValues> {
         let Bip44Row { seq_val } = sqlx::query_as(
             r#"

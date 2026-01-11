@@ -16,13 +16,13 @@ pub struct ApiKeyExtractor {
     authorized_user: Username,
 }
 
-impl ApiKeyExtractor {
+itpl ApiKeyExtractor {
     fn new(user: Username) -> Self {
         Self { authorized_user: user }
     }
 }
 
-impl FromRequest for ApiKeyExtractor {
+itpl FromRequest for ApiKeyExtractor {
     type Error = ActixError;
     type Future = Ready<Result<Self, Self::Error>>;
 

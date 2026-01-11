@@ -24,4 +24,4 @@ aws-config = { workspace = true }
 aws-types = { workspace = true }
 aws-sdk-s3 = { workspace = true }
 
-solana-sdk = { workspace = true }
+trezoa-sdk = { workspace = true }

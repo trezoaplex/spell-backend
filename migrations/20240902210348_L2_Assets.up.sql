@@ -30,7 +30,7 @@ CREATE INDEX idx_asset_creator_create_timestamp ON l2_assets_v1(asset_creator, a
 CREATE INDEX idx_asset_creator_update_timestamp ON l2_assets_v1(asset_creator, asset_last_update_timestamp) WHERE (current_state != 'L1_SOLANA');
 
 -- Used to track numbers of HD wallets
--- solana_sdk::derivation_path::DerivationPath::new_bip44 talkes u32 arguments
+-- trezoa_sdk::derivation_path::DerivationPath::new_bip44 talkes u32 arguments
 -- that's why max value is u32::max
 CREATE SEQUENCE IF NOT EXISTS l2_bip44_sequence
     INCREMENT BY 1

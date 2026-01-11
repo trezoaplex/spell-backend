@@ -1,9 +1,9 @@
 use entities::l2::PublicKey;
 use serde::{Deserialize, Serialize};
-use solana_sdk::signature::{Keypair, Signature};
+use trezoa_sdk::signature::{Keypair, Signature};
 use thiserror::Error;
 
-use solana_sdk::transaction::Transaction;
+use trezoa_sdk::transaction::Transaction;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ParsedMintIxInfo {
@@ -18,15 +18,15 @@ pub struct ParsedMintIxInfo {
 
 #[async_trait::async_trait]
 pub trait L1Service {
-    /// Takes Transaction that contains single mpl-core CreateV1Builder instruction
+    /// Takes Transaction that contains single tpl-core CreateV1Builder instruction
     /// and extracts NTF asset pubkey from it.
     /// ## Args:
     /// * `tx` - transaction created on the client side
     fn parse_mint_transaction(&self, tx: &Transaction) -> anyhow::Result<ParsedMintIxInfo>;
 
-    /// Accepts a transaction that contains single mpl-core CreateV1Builder instruction
+    /// Accepts a transaction that contains single tpl-core CreateV1Builder instruction
     /// created on the client side and partially signed by the client,
-    /// and executes it on Solana.
+    /// and executes it on Trezoa.
     /// The asset specified in the instruction should be an L2 asset that is not minted yet.
     /// The payer for the transaction should be specified by the client.
     /// ## Args:
@@ -43,11 +43,11 @@ pub trait L1Service {
         exec_sync: bool,
     ) -> anyhow::Result<Signature>;
 
-    /// Sends a request to Solana to retrieve the transaction processing status.
+    /// Sends a request to Trezoa to retrieve the transaction processing status.
     ///
     /// This function checks the mint status of a transaction and returns the following:
     /// * `Err(_)` - if the transaction is not found or is still being processed.
-    /// * `Ok(true)` - if the minting process has been successfully completed.
+    /// * `Ok(true)` - if the minting process has been successfully cotpleted.
     /// * `Ok(false)` - if the minting process was declined.
     ///
     /// The combination of `Ok(true) | Err(_)` means that the minting of the asset was either rejected
@@ -63,8 +63,8 @@ pub enum L1MintTransactionError {
     UnexpectedInstructions,
     #[error("Malformed transaction")]
     MalformedTransaction,
-    #[error("Malformed mpl-code create v1 instruction")]
+    #[error("Malformed tpl-code create v1 instruction")]
     MalformedMintAssetInstruction,
-    #[error("Wrong mpl-core program id")]
+    #[error("Wrong tpl-core program id")]
     WrongMplCoreProgrmaId,
 }

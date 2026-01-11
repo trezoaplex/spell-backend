@@ -2,25 +2,25 @@ use anyhow::Context;
 use interfaces::l1_service::{L1MintTransactionError, L1Service, ParsedMintIxInfo};
 use std::sync::Arc;
 
-use mpl_core::instructions::CreateV1InstructionArgs;
-use solana_client::nonblocking::rpc_client::{self, RpcClient};
-use solana_sdk::signature::{Signature, Signer};
-use solana_sdk::signer::keypair::Keypair;
-use solana_sdk::transaction::Transaction;
+use tpl_core::instructions::CreateV1InstructionArgs;
+use trezoa_client::nonblocking::rpc_client::{self, RpcClient};
+use trezoa_sdk::signature::{Signature, Signer};
+use trezoa_sdk::signer::keypair::Keypair;
+use trezoa_sdk::transaction::Transaction;
 use tracing::{error, info};
 
-pub struct SolanaService {
+pub struct TrezoaService {
     client: Arc<RpcClient>,
 }
 
-impl SolanaService {
-    pub fn new(solana_url: &str) -> SolanaService {
-        SolanaService { client: Arc::new(rpc_client::RpcClient::new(solana_url.to_string())) }
+itpl TrezoaService {
+    pub fn new(trezoa_url: &str) -> TrezoaService {
+        TrezoaService { client: Arc::new(rpc_client::RpcClient::new(trezoa_url.to_string())) }
     }
 }
 
 #[async_trait::async_trait]
-impl L1Service for SolanaService {
+itpl L1Service for TrezoaService {
     fn parse_mint_transaction(&self, tx: &Transaction) -> anyhow::Result<ParsedMintIxInfo> {
         parse_mint_transaction(tx)
     }
@@ -87,13 +87,13 @@ fn parse_mint_transaction(tx: &Transaction) -> anyhow::Result<ParsedMintIxInfo> 
     let mint_ix = &instructions[0];
     // Order of pubkeys in CreateV1 instruction:
     // 0) asset
-    // 1) collection | MPL_CORE_ID
-    // 2) authority | MPL_CORE_ID
+    // 1) collection | TPL_CORE_ID
+    // 2) authority | TPL_CORE_ID
     // 3) payer
-    // 4) owner | MPL_CORE_ID
-    // 5) update_authority | MPL_CORE_ID
+    // 4) owner | TPL_CORE_ID
+    // 5) update_authority | TPL_CORE_ID
     // 6) system_program
-    // 7) log_wrapper | MPL_CORE_ID
+    // 7) log_wrapper | TPL_CORE_ID
 
     let ix_accounts = &instructions[0].accounts;
 
@@ -110,15 +110,15 @@ fn parse_mint_transaction(tx: &Transaction) -> anyhow::Result<ParsedMintIxInfo> 
         anyhow::bail!(L1MintTransactionError::MalformedTransaction);
     }
 
-    if tx_accounts[mint_ix.program_id_index as usize] != mpl_core::ID {
+    if tx_accounts[mint_ix.program_id_index as usize] != tpl_core::ID {
         anyhow::bail!(L1MintTransactionError::WrongMplCoreProgrmaId);
     }
 
     let asset_pubkey = tx_accounts[ix_accounts[0] as usize];
-    let collection = Some(tx_accounts[ix_accounts[1] as usize]).filter(|pk| *pk != mpl_core::ID);
-    let authority = Some(tx_accounts[ix_accounts[2] as usize]).filter(|pk| *pk != mpl_core::ID);
+    let collection = Some(tx_accounts[ix_accounts[1] as usize]).filter(|pk| *pk != tpl_core::ID);
+    let authority = Some(tx_accounts[ix_accounts[2] as usize]).filter(|pk| *pk != tpl_core::ID);
     let payer = tx_accounts[ix_accounts[3] as usize];
-    let owner = Some(tx_accounts[ix_accounts[4] as usize]).filter(|pk| *pk != mpl_core::ID);
+    let owner = Some(tx_accounts[ix_accounts[4] as usize]).filter(|pk| *pk != tpl_core::ID);
 
     let (name, uri) = {
         use borsh::de::BorshDeserialize;
@@ -142,8 +142,8 @@ fn parse_mint_transaction(tx: &Transaction) -> anyhow::Result<ParsedMintIxInfo> 
 #[cfg(test)]
 mod test {
     use super::*;
-    use mpl_core::instructions::CreateV1Builder;
-    use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+    use tpl_core::instructions::CreateV1Builder;
+    use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
     #[test]
     fn test_parse_mint_transaction() {

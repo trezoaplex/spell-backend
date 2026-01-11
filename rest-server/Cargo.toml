@@ -11,7 +11,7 @@ interfaces = { path = "../interfaces"}
 util = { path = "../util" }
 service = { path = "../service" }
 storage = { path = "../storage" }
-solana-integration = { path = "../solana-integration" }
+trezoa-integration = { path = "../trezoa-integration" }
 
 anyhow = { workspace = true }
 
@@ -33,13 +33,13 @@ bs58 = { workspace = true }
 base64 = { workspace = true }
 bincode = { workspace = true }
 
-solana-sdk = { workspace = true }
+trezoa-sdk = { workspace = true }
 
 [dev-dependencies]
 setup = { path = "../tests/setup" }
-solana-sdk = { workspace = true }
-solana-client = { workspace = true }
-mpl-core = { workspace = true }
+trezoa-sdk = { workspace = true }
+trezoa-client = { workspace = true }
+tpl-core = { workspace = true }
 serial_test = { workspace = true }
 reqwest = { workspace = true }
 
@@ -47,4 +47,4 @@ reqwest = { workspace = true }
 which = "6"
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(skip_solana_tests)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(skip_trezoa_tests)'] }

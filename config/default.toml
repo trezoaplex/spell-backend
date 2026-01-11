@@ -17,8 +17,8 @@ secret_access_key = "password"
 bucket_for_json_metadata = "asset-metadata"
 bucket_for_binary_assets = "binary-assets"
 
-[solana]
-url = "https://api.devnet.solana.com"
+[trezoa]
+url = "https://api.devnet.trezoa.com"
 
 [database]
 connection_url = "postgres://postgres:postgres@localhost:5432/spell-wallet"

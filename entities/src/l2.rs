@@ -4,7 +4,7 @@ pub type PublicKey = [u8; 32];
 
 /// Represents L2 asset
 /// owner, creator and authority are Strings (not [u8;32]) because while beeing in L2 state
-/// asset can have non-solana keys in these fields (because not all Spell users have Solana wallet)
+/// asset can have non-trezoa keys in these fields (because not all Spell users have Trezoa wallet)
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct L2Asset {
     /// Asset uniqueue identifier
@@ -56,7 +56,7 @@ pub enum AssetSortBy {
     Updated,
 }
 
-impl ToString for AssetSortBy {
+itpl ToString for AssetSortBy {
     fn to_string(&self) -> String {
         match self {
             AssetSortBy::Created => "asset_create_timestamp",
@@ -73,7 +73,7 @@ pub enum AssetSortDirection {
     Desc,
 }
 
-impl ToString for AssetSortDirection {
+itpl ToString for AssetSortDirection {
     fn to_string(&self) -> String {
         match self {
             AssetSortDirection::Asc => "ASC",

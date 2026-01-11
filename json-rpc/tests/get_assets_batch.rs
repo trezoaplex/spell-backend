@@ -8,7 +8,7 @@ use json_rpc::setup::app_context::AppCtx;
 use json_rpc::setup::app_setup::AppSetup;
 use serde_json::Value;
 use setup::TestEnvironmentCfg;
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 use util::publickey::PublicKeyExt;
 
 mod utils;

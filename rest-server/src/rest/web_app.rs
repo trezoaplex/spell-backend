@@ -1,8 +1,8 @@
 use actix_web::{App, HttpServer};
 use interfaces::asset_service::AssetService;
 use io::Result;
-use service::{asset_service_impl::AssetServiceImpl, converter::AssetDtoConverter};
-use solana_integration::l1_service_solana::SolanaService;
+use service::{asset_service_itpl::AssetServiceItpl, converter::AssetDtoConverter};
+use trezoa_integration::l1_service_trezoa::TrezoaService;
 use std::{io, sync::Arc};
 use storage::asset_storage_s3::S3Storage;
 use storage::l2_storage_pg::L2StoragePg;
@@ -45,7 +45,7 @@ pub struct AppState {
     pub asset_converter: AssetDtoConverter,
 }
 
-impl AppState {
+itpl AppState {
     pub async fn create_app_state(cfg: &Settings) -> AppState {
         let l2_storage = {
             let storage = L2StoragePg::new_from_cfg(&cfg.database)
@@ -63,17 +63,17 @@ impl AppState {
             .await,
         );
 
-        let solana_service = Arc::new(SolanaService::new(&cfg.solana.url));
+        let trezoa_service = Arc::new(TrezoaService::new(&cfg.trezoa.url));
 
         let hd_wallet_producer = HdWalletProducer::from_seed(cfg.master_key_seed());
 
-        let asset_service = Arc::new(AssetServiceImpl {
+        let asset_service = Arc::new(AssetServiceItpl {
             wallet_producer: hd_wallet_producer,
             derivation_sequence: l2_storage.clone(),
             l2_storage,
             asset_metadata_storage: obj_storage.clone(),
             blob_storage: obj_storage.clone(),
-            l1_service: solana_service,
+            l1_service: trezoa_service,
             metadata_server_base_url: cfg.rest_server.base_url.clone(),
         });
 
@@ -87,7 +87,7 @@ impl AppState {
         AppState { asset_service, asset_converter }
     }
 
-    pub fn make_endpoints(&self, cfg: &Settings) -> impl FnOnce(&mut ServiceConfig) + '_ {
+    pub fn make_endpoints(&self, cfg: &Settings) -> itpl FnOnce(&mut ServiceConfig) + '_ {
         let api_keys_provider_ctx = ApiKeysProviderCtx { api_keys: cfg.rest_api_keys() };
         let app_state = self.clone();
 

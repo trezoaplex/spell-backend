@@ -30,9 +30,9 @@ util = { path = "../util" }
 service = { path = "../service" }
 storage = { path = "../storage" }
 interfaces = { path = "../interfaces" }
-solana-integration = { path = "../solana-integration" }
+trezoa-integration = { path = "../trezoa-integration" }
 
-solana-sdk = { workspace = true }
+trezoa-sdk = { workspace = true }
 
 [dev-dependencies]
 setup = { path = "../tests/setup" }

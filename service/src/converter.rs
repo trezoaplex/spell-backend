@@ -9,7 +9,7 @@ pub struct AssetDtoConverter {
     pub metadata_server_base_url: String,
 }
 
-impl AssetDtoConverter {
+itpl AssetDtoConverter {
     pub fn to_response_asset_dto(&self, entity: &L2Asset, metadata: Option<String>) -> Asset {
         let asset_ex = AssetExtended {
             asset: entity.clone(),

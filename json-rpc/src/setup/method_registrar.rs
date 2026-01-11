@@ -12,14 +12,14 @@ use tracing::info;
 ///
 /// Unfortunately, to achieve this API, we had to limit ourselves in some cases.
 /// 1) We cannot pass different structures into the state of our application; we can only use a single one.
-/// 2) Additionally, we can only pass parameters that implement the `Serialize` and `Deserialize` traits.
+/// 2) Additionally, we can only pass parameters that itplement the `Serialize` and `Deserialize` traits.
 /// 3) Also, if we register a method with parameters and context,
 ///  they must be passed in a strict order, with the parameter coming first and the context second.
 /// 4) Also, all methods must return a `JsonRpcResponse` type.
 ///
-/// For examples of such methods implementation, refer to the `src/endpoints` folder.
+/// For exatples of such methods itplementation, refer to the `src/endpoints` folder.
 ///
-/// Usage example:
+/// Usage exatple:
 /// ```ignore
 /// #[derive(Serialize, Deserialize)]
 /// struct RequestParam {
@@ -67,7 +67,7 @@ pub struct RpcMethodRegistrar {
 }
 
 #[allow(dead_code)]
-impl RpcMethodRegistrar {
+itpl RpcMethodRegistrar {
     /// Creates a new instance of `RpcMethodRegistrar` using the provided application context (State).
     pub fn using_ctx(ctx: ArcedAppCtx) -> Self {
         info!("Registration of RPC methods has started.");
@@ -147,7 +147,7 @@ impl RpcMethodRegistrar {
         self
     }
 
-    /// Completes the registration of methods and returns the handler containing all registered methods.
+    /// Cotpletes the registration of methods and returns the handler containing all registered methods.
     pub fn finish(self) -> IoHandler {
         info!("Registration of RPC methods has ended.");
         self.handler

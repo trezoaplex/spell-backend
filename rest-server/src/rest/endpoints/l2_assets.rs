@@ -73,7 +73,7 @@ pub struct L2AssetInfoResponse {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct L1MintRequest {
-    /// BASE64 encoded bincode serialized solana transaction
+    /// BASE64 encoded bincode serialized trezoa transaction
     pub tx: String,
     pub callback: Option<String>,
 }
@@ -90,7 +90,7 @@ pub async fn create_asset(
     _: ApiKeyExtractor,
     req: web::Json<CreateAssetRequest>,
     state: web::Data<AppState>,
-) -> impl Responder {
+) -> itpl Responder {
     if req.owner.is_empty() {
         return bad_request("owner cannot be empty string");
     };
@@ -143,7 +143,7 @@ pub async fn update_asset(
     asset_pubkey: web::Path<String>,
     req: web::Json<UpdateAssetRequest>,
     state: web::Data<AppState>,
-) -> impl Responder {
+) -> itpl Responder {
     let Some(pubkey) = PublicKey::from_bs58(&asset_pubkey) else {
         return bad_request("Invalid asset public key");
     };
@@ -199,7 +199,7 @@ pub async fn update_asset(
 }
 
 #[get("/asset/{pubkey}")]
-pub async fn get_asset(asset_pubkey: web::Path<String>, state: web::Data<AppState>) -> impl Responder {
+pub async fn get_asset(asset_pubkey: web::Path<String>, state: web::Data<AppState>) -> itpl Responder {
     let Some(pubkey) = PublicKey::from_bs58(&asset_pubkey) else {
         return bad_request("Invalid asset public key");
     };
@@ -219,7 +219,7 @@ pub async fn get_asset(asset_pubkey: web::Path<String>, state: web::Data<AppStat
 }
 
 #[get("/asset/{pubkey}/metadata.json")]
-pub async fn get_metadata(asset_pubkey: web::Path<String>, state: web::Data<AppState>) -> impl Responder {
+pub async fn get_metadata(asset_pubkey: web::Path<String>, state: web::Data<AppState>) -> itpl Responder {
     let Some(pubkey) = PublicKey::from_bs58(&asset_pubkey) else {
         return bad_request("Invalid asset public key");
     };
@@ -233,11 +233,11 @@ pub async fn get_metadata(asset_pubkey: web::Path<String>, state: web::Data<AppS
     }
 }
 
-/// This endpoint accepts mint CreateV1 mpl-core transaction, that is fully populated
+/// This endpoint accepts mint CreateV1 tpl-core transaction, that is fully populated
 /// and partially signed on the client side.
-/// The transaction is verified, signed on by the asset keypair and sent to Solana.
+/// The transaction is verified, signed on by the asset keypair and sent to Trezoa.
 #[post("/asset/mint")]
-pub async fn mint_transaction(req: web::Json<L1MintRequest>, state: web::Data<AppState>) -> impl Responder {
+pub async fn mint_transaction(req: web::Json<L1MintRequest>, state: web::Data<AppState>) -> itpl Responder {
     let Ok(tx) = marshalling::decode_transaction(&req.0.tx) else {
         return bad_request("Malformed transaction");
     };
@@ -257,11 +257,11 @@ pub async fn mint_transaction(req: web::Json<L1MintRequest>, state: web::Data<Ap
     }
 }
 
-/// This endpoint accepts mint CreateV1 mpl-core transaction, that is fully populated
+/// This endpoint accepts mint CreateV1 tpl-core transaction, that is fully populated
 /// and partially signed on the client side.
-/// The transaction is verified, signed on by the asset keypair and sent to Solana.
+/// The transaction is verified, signed on by the asset keypair and sent to Trezoa.
 #[post("/asset/mint-async")]
-pub async fn mint_transaction_async(req: web::Json<L1MintRequest>, state: web::Data<AppState>) -> impl Responder {
+pub async fn mint_transaction_async(req: web::Json<L1MintRequest>, state: web::Data<AppState>) -> itpl Responder {
     let Ok(tx) = marshalling::decode_transaction(&req.0.tx) else {
         return bad_request("Malformed transaction");
     };
@@ -282,7 +282,7 @@ pub async fn mint_transaction_async(req: web::Json<L1MintRequest>, state: web::D
 }
 
 #[get("/asset/mint/{pubkey}")]
-pub async fn mint_status(asset_pubkey: web::Path<String>, state: web::Data<AppState>) -> impl Responder {
+pub async fn mint_status(asset_pubkey: web::Path<String>, state: web::Data<AppState>) -> itpl Responder {
     let Some(pubkey) = PublicKey::from_bs58(&asset_pubkey) else {
         return bad_request("Invalid asset public key");
     };
@@ -318,7 +318,7 @@ fn internal_server_error(msg: Option<&str>) -> HttpResponse {
     response
 }
 
-impl From<L2AssetInfo> for L2AssetInfoResponse {
+itpl From<L2AssetInfo> for L2AssetInfoResponse {
     fn from(L2AssetInfo { asset, metadata }: L2AssetInfo) -> Self {
         L2AssetInfoResponse {
             pubkey: bs58::encode(asset.pubkey).into_string(),

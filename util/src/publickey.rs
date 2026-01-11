@@ -1,5 +1,5 @@
 use entities::l2::PublicKey;
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 use std::str::FromStr;
 
 pub trait PublicKeyExt {
@@ -14,7 +14,7 @@ pub trait PublicKeyExt {
     fn to_string(self) -> String;
 }
 
-impl PublicKeyExt for PublicKey {
+itpl PublicKeyExt for PublicKey {
     fn from_bs58(bs58_str: &str) -> Option<PublicKey> {
         Pubkey::from_str(bs58_str).map(|pk| pk.to_bytes()).ok()
     }

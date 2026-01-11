@@ -11,7 +11,7 @@ pub struct AppSetup {
     pub settings: Settings,
 }
 
-impl AppSetup {
+itpl AppSetup {
     pub fn from_settings(settings: Settings) -> Self {
         Self { settings }
     }

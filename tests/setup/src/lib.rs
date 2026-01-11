@@ -5,8 +5,8 @@
 use pg::PgContainer;
 use s3::S3Container;
 use std::net::Ipv4Addr;
-use test_validator_runner::{SolanaProcess, TestValidatorRunner};
-use util::config::{DatabaseCfg, JsonRpc, ObjStorageCfg, RestServerCfg, SecretCfg, SecretsCfg, Settings, SolanaCfg};
+use test_validator_runner::{TrezoaProcess, TestValidatorRunner};
+use util::config::{DatabaseCfg, JsonRpc, ObjStorageCfg, RestServerCfg, SecretCfg, SecretsCfg, Settings, TrezoaCfg};
 
 pub mod data_gen;
 pub mod pg;
@@ -16,19 +16,19 @@ pub mod test_validator_runner;
 pub struct TestEnvironment {
     pub pg: Option<PgContainer>,
     pub s3: Option<S3Container>,
-    pub solana: Option<SolanaProcess>,
+    pub trezoa: Option<TrezoaProcess>,
 }
 
 #[derive(Default)]
 pub struct TestEnvironmentCfg {
     pub pg: bool,
     pub s3: bool,
-    pub solana: bool,
+    pub trezoa: bool,
 }
 
-impl TestEnvironmentCfg {
+itpl TestEnvironmentCfg {
     pub fn with_all() -> Self {
-        TestEnvironmentCfg { pg: true, s3: true, solana: true }
+        TestEnvironmentCfg { pg: true, s3: true, trezoa: true }
     }
     pub fn with_pg(mut self) -> Self {
         self.pg = true;
@@ -38,8 +38,8 @@ impl TestEnvironmentCfg {
         self.s3 = true;
         self
     }
-    pub fn with_solana(mut self) -> Self {
-        self.solana = true;
+    pub fn with_trezoa(mut self) -> Self {
+        self.trezoa = true;
         self
     }
 
@@ -48,7 +48,7 @@ impl TestEnvironmentCfg {
     }
 }
 
-impl TestEnvironment {
+itpl TestEnvironment {
     pub async fn start() -> TestEnvironment {
         TestEnvironment::start_with_cfg(TestEnvironmentCfg::with_all()).await
     }
@@ -62,7 +62,7 @@ impl TestEnvironment {
 
         let s3 = if cfg.s3 { Some(S3Container::run().await.unwrap()) } else { None };
 
-        let solana = if cfg.solana {
+        let trezoa = if cfg.trezoa {
             let mut validator = TestValidatorRunner::new(8062);
             validator.clone_program("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
 
@@ -71,7 +71,7 @@ impl TestEnvironment {
             None
         };
 
-        TestEnvironment { pg, s3, solana }
+        TestEnvironment { pg, s3, trezoa }
     }
 
     /// Returns URL of PosgreSQL instance running in container
@@ -96,15 +96,15 @@ impl TestEnvironment {
         self.s3.as_ref().unwrap().obj_storage_cfg().await
     }
 
-    pub fn solana_url(&self) -> String {
-        self.solana.as_ref().unwrap().solana_url.clone()
+    pub fn trezoa_url(&self) -> String {
+        self.trezoa.as_ref().unwrap().trezoa_url.clone()
     }
 
     pub async fn make_test_cfg(&self) -> Settings {
-        let solana = if let Some(s) = self.solana.as_ref() {
-            SolanaCfg { url: s.solana_url.clone() }
+        let trezoa = if let Some(s) = self.trezoa.as_ref() {
+            TrezoaCfg { url: s.trezoa_url.clone() }
         } else {
-            SolanaCfg { url: "".to_string() }
+            TrezoaCfg { url: "".to_string() }
         };
 
         Settings {
@@ -118,7 +118,7 @@ impl TestEnvironment {
             obj_storage: self.obj_storage_cfg().await,
             env: "it".to_string(),
             json_rpc_server: JsonRpc { port: 8081, host: Ipv4Addr::LOCALHOST, log_level: "DEBUG".to_string() },
-            solana,
+            trezoa,
             secrets: SecretsCfg {
                 master_mnemonic: SecretCfg::Plain("".to_string()),
                 rest_api_keys: SecretCfg::Plain("111:name1;222:name2;333:name3".to_string()),

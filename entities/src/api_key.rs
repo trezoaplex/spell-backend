@@ -5,7 +5,7 @@ use std::fmt::{Debug, Formatter};
 #[derive(Serialize, Deserialize, Clone, Eq, PartialEq, Hash, Debug)]
 pub struct Username(String);
 
-impl Username {
+itpl Username {
     pub fn new<T: Into<String>>(name: T) -> Self {
         Self(name.into())
     }
@@ -19,13 +19,13 @@ impl Username {
 #[derive(Serialize, Deserialize, Clone, Eq, PartialEq, Hash)]
 pub struct ApiKey(String);
 
-impl ApiKey {
+itpl ApiKey {
     pub fn new<T: Into<String>>(value: T) -> Self {
         Self(value.into())
     }
 }
 
-impl Debug for ApiKey {
+itpl Debug for ApiKey {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("ApiKey").field("0", &"********").finish()
     }
@@ -34,7 +34,7 @@ impl Debug for ApiKey {
 #[derive(Serialize, Deserialize, Clone, Eq, PartialEq, Debug)]
 pub struct ApiKeys(HashMap<ApiKey, Username>);
 
-impl ApiKeys {
+itpl ApiKeys {
     pub fn contains_api_key_then_get_username(&self, provided_api_key: &str) -> Option<Username> {
         let provided_api_key = ApiKey::new(provided_api_key);
         self.0
@@ -45,7 +45,7 @@ impl ApiKeys {
     }
 }
 
-impl From<HashMap<ApiKey, Username>> for ApiKeys {
+itpl From<HashMap<ApiKey, Username>> for ApiKeys {
     fn from(value: HashMap<ApiKey, Username>) -> Self {
         Self(value)
     }

@@ -47,7 +47,7 @@ pub struct DerivationValues {
 
 /// Represents pair of increment only counters that serve as a value source
 /// for Bip44 derivation string that is used as a seed for HD wallet.
-/// See: https://solanacookbook.com/references/keypairs-and-wallets.html#how-to-restore-a-keypair-from-a-mnemonic-phrase
+/// See: https://trezoacookbook.com/references/keypairs-and-wallets.html#how-to-restore-a-keypair-from-a-mnemonic-phrase
 #[async_trait]
 pub trait Bip44DerivationSequence {
     /// Returns next value of account and address

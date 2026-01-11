@@ -45,7 +45,7 @@ pub enum AssetSortBy {
     None,
 }
 
-impl Into<L2AssetSorting> for AssetSorting {
+itpl Into<L2AssetSorting> for AssetSorting {
     fn into(self) -> L2AssetSorting {
         L2AssetSorting {
             sort_by: match self.sort_by {

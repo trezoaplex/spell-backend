@@ -2,8 +2,8 @@ use crate::setup::app_setup::AppSetup;
 use crate::setup::types::MetadataUriCreator;
 
 use interfaces::asset_service::AssetService;
-use service::asset_service_impl::AssetServiceImpl;
-use solana_integration::l1_service_solana::SolanaService;
+use service::asset_service_itpl::AssetServiceItpl;
+use trezoa_integration::l1_service_trezoa::TrezoaService;
 
 use sqlx::{
     postgres::{PgConnectOptions, PgPoolOptions},
@@ -24,7 +24,7 @@ pub struct AppCtx {
     pub metadata_uri_base: MetadataUriCreator,
 }
 
-impl AppCtx {
+itpl AppCtx {
     pub fn arced(self) -> ArcedAppCtx {
         Arc::new(self)
     }
@@ -61,18 +61,18 @@ impl AppCtx {
 
         let wallet_producer = HdWalletProducer::from_seed(app_config.settings.master_key_seed());
 
-        let solana_service = Arc::new(SolanaService::new(&app_config.settings.solana.url));
+        let trezoa_service = Arc::new(TrezoaService::new(&app_config.settings.trezoa.url));
 
         let l2_storage = Arc::new(L2StoragePg::new_from_pool(connection_pool));
         let s3_storage = Arc::new(s3_storage);
 
-        let asset_service = Arc::new(AssetServiceImpl {
+        let asset_service = Arc::new(AssetServiceItpl {
             wallet_producer,
             derivation_sequence: l2_storage.clone(),
             l2_storage: l2_storage.clone(),
             asset_metadata_storage: s3_storage.clone(),
             blob_storage: s3_storage.clone(),
-            l1_service: solana_service,
+            l1_service: trezoa_service,
             metadata_server_base_url: app_config.settings.rest_server.base_url.clone(),
         });
 

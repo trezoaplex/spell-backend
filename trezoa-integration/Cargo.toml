@@ -1,5 +1,5 @@
 [package]
-name = "solana-integration"
+name = "trezoa-integration"
 version = "0.1.0"
 edition = "2021"
 
@@ -15,7 +15,7 @@ async-trait = { workspace = true }
 bs58 = { workspace = true }
 borsh = { workspace = true }
 
-solana-sdk = { workspace = true }
-solana-client = { workspace = true }
+trezoa-sdk = { workspace = true }
+trezoa-client = { workspace = true }
 
-mpl-core = { workspace = true }
+tpl-core = { workspace = true }

@@ -9,7 +9,7 @@ use json_rpc::endpoints::{DEFAULT_LIMIT_FOR_PAGE, DEFAULT_MAX_PAGE_LIMIT};
 use json_rpc::setup::app_context::{AppCtx, ArcedAppCtx};
 use json_rpc::setup::app_setup::AppSetup;
 use setup::TestEnvironmentCfg;
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 
 mod utils;
 
@@ -32,7 +32,7 @@ async fn get_assets_by_creator_sorting_by_created_date_desc() {
     let data_from_db = fill_database_with_test_data(app_ctx.clone(), create_assets_with_same_creator_requests).await;
 
     // Since we created assets in order from 1 to N and sort them by DESC then the result should be from N to 1.
-    // Using name field for simplicity.
+    // Using name field for sitplicity.
     let expected_order_of_assets_by_name = data_from_db
         .iter()
         .map(|asset| asset.asset.name.clone())
@@ -78,7 +78,7 @@ async fn get_assets_by_creator_sorting_by_created_date_asc() {
     let data_from_db = fill_database_with_test_data(app_ctx.clone(), create_assets_with_same_creator_requests).await;
 
     // Since we created assets in order from 1 to N and sort them by ASC then the result should be from 1 to N.
-    // Using name field for simplicity.
+    // Using name field for sitplicity.
     let expected_order_of_assets_by_name = data_from_db
         .iter()
         .map(|asset| asset.asset.name.clone())
@@ -125,7 +125,7 @@ async fn get_assets_by_creator_with_limit_and_sorting_by_creation_data_desc() {
     let limit = 3;
 
     // Since we created assets in order from 1 to N and sort them by DESC then the result should be from N to 1.
-    // Using name field for simplicity.
+    // Using name field for sitplicity.
     // Taking only first 3 items after reversing because of limit test.
     let expected_order_of_assets_by_name = data_from_db
         .iter()

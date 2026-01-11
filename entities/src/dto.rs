@@ -21,7 +21,7 @@ pub struct AssetExtended {
     pub royalty_basis_points: u16,
 }
 
-impl AssetExtended {
+itpl AssetExtended {
     pub fn new(asset: L2Asset, metadata_uri: String) -> Self {
         Self { royalty_basis_points: asset.royalty_basis_points, asset, metadata_uri }
     }
@@ -33,7 +33,7 @@ pub enum AssetMintStatus {
     L2,
     #[serde(rename = "minting")]
     Minting,
-    #[serde(rename = "l1_solana")]
+    #[serde(rename = "l1_trezoa")]
     #[allow(non_camel_case_types)]
     L1_SOLANA,
 }
@@ -83,7 +83,7 @@ pub type Files = Vec<File>;
 #[derive(PartialEq, Eq, Debug, Clone, Deserialize, Serialize, JsonSchema, Default)]
 pub struct MetadataMap(BTreeMap<String, serde_json::Value>);
 
-impl MetadataMap {
+itpl MetadataMap {
     pub fn new() -> Self {
         Self(BTreeMap::new())
     }
@@ -131,7 +131,7 @@ pub enum Scope {
     Extension,
 }
 
-impl From<String> for Scope {
+itpl From<String> for Scope {
     fn from(s: String) -> Self {
         match &*s {
             "royalty" => Scope::Royalty,
@@ -220,7 +220,7 @@ pub enum UseMethod {
     Multiple,
     Single,
 }
-impl From<String> for UseMethod {
+itpl From<String> for UseMethod {
     fn from(s: String) -> Self {
         match &*s {
             "Burn" => UseMethod::Burn,
@@ -291,7 +291,7 @@ pub struct Asset {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub unknown_plugins: Option<Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub mpl_core_info: Option<MplCoreInfo>,
+    pub tpl_core_info: Option<MplCoreInfo>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub external_plugins: Option<Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -330,7 +330,7 @@ pub struct PluginSchemaV1 {
 }
 
 pub fn safe_select<'a>(
-    selector: &mut impl FnMut(&str) -> Result<Vec<&'a Value>, JsonPathError>,
+    selector: &mut itpl FnMut(&str) -> Result<Vec<&'a Value>, JsonPathError>,
     expr: &str,
 ) -> Option<&'a Value> {
     selector(expr)
@@ -341,7 +341,7 @@ pub fn safe_select<'a>(
 }
 
 pub fn parse_files_from_selector<'a>(
-    selector: &mut impl FnMut(&str) -> Result<Vec<&'a Value>, JsonPathError>,
+    selector: &mut itpl FnMut(&str) -> Result<Vec<&'a Value>, JsonPathError>,
 ) -> (HashMap<String, Value>, Vec<File>) {
     let mut links = HashMap::new();
     let link_fields = vec!["image", "animation_url", "external_url"];
@@ -448,7 +448,7 @@ pub fn get_mime_type_from_uri(uri: String) -> String {
 }
 
 // TODO: accept string instead of json value, after json rpc is merged
-impl From<(AssetExtended, Value)> for Asset {
+itpl From<(AssetExtended, Value)> for Asset {
     fn from(value: (AssetExtended, Value)) -> Self {
         let (asset, metadata) = value;
         let l2_asset = asset.asset;
@@ -527,7 +527,7 @@ impl From<(AssetExtended, Value)> for Asset {
                 data: Royalties { basis_points: asset.royalty_basis_points, creators, rule_set: RuleSet::None },
             }),
             unknown_plugins: None,
-            mpl_core_info: None,
+            tpl_core_info: None,
             external_plugins: None,
             unknown_external_plugins: None,
             spl20: None,
@@ -535,7 +535,7 @@ impl From<(AssetExtended, Value)> for Asset {
     }
 }
 
-impl Asset {
+itpl Asset {
     pub fn into_json(self) -> Value {
         json!(self)
     }

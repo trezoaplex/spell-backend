@@ -1,6 +1,6 @@
 mod test_app_util;
 
-#[cfg(not(any(skip_solana_tests)))]
+#[cfg(not(any(skip_trezoa_tests)))]
 #[allow(clippy::all)]
 mod test {
     use crate::test_app_util;
@@ -8,14 +8,14 @@ mod test {
     use base64::prelude::BASE64_STANDARD;
     use base64::Engine;
     use entities::dto::AssetMintStatus;
-    use mpl_core::instructions::CreateV1Builder;
+    use tpl_core::instructions::CreateV1Builder;
     use reqwest::Client as ReqWestClient;
     use reqwest::StatusCode;
     use rest_server::rest::endpoints::l2_assets::L1MintRequest;
     use rest_server::rest::endpoints::l2_assets::{CreateAssetRequest, MintStatusResponse};
     use setup::TestEnvironmentCfg;
-    use solana_client::nonblocking::rpc_client::RpcClient;
-    use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+    use trezoa_client::nonblocking::rpc_client::RpcClient;
+    use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
     use std::{str::FromStr, time::Duration};
     use test_app_util::{extract_asset_from_reqwest_response, extract_string_from_reqwest_response};
     use util::config::Settings;
@@ -26,7 +26,7 @@ mod test {
     async fn test_l1() {
         // Prepare environment
         let t_env = TestEnvironmentCfg::default()
-            .with_solana()
+            .with_trezoa()
             .with_pg()
             .with_s3()
             .start()
@@ -35,13 +35,13 @@ mod test {
 
         test_app_util::init_app_as_web_server(&t_env).await;
 
-        let solana_client = RpcClient::new_with_timeout(t_env.solana_url(), Duration::from_secs(1));
+        let trezoa_client = RpcClient::new_with_timeout(t_env.trezoa_url(), Duration::from_secs(1));
         let reqwest_client = ReqWestClient::new();
-        await_solana_to_startup(&solana_client).await;
+        await_trezoa_to_startup(&trezoa_client).await;
 
         let client_kp = Keypair::new();
-        let master_kp = solana_sdk::signature::keypair_from_seed(&test_cfg.master_key_seed()).unwrap();
-        airdop(&solana_client, &[client_kp.pubkey(), master_kp.pubkey()]).await;
+        let master_kp = trezoa_sdk::signature::keypair_from_seed(&test_cfg.master_key_seed()).unwrap();
+        airdop(&trezoa_client, &[client_kp.pubkey(), master_kp.pubkey()]).await;
 
         // preparing L2 asset
         let metadata_json = r#"
@@ -118,7 +118,7 @@ mod test {
 
         let signers = vec![&client_kp, &authority_kp];
 
-        let last_blockhash = solana_client.get_latest_blockhash().await.unwrap();
+        let last_blockhash = trezoa_client.get_latest_blockhash().await.unwrap();
 
         // Transaction is partially signed by client
         let mut create_asset_tx = Transaction::new_with_payer(&[create_asset_ix], Some(&client_kp.pubkey()));
@@ -182,22 +182,22 @@ mod test {
         f().await
     }
 
-    async fn await_solana_to_startup(solana_client: &RpcClient) {
-        await_for(10, Duration::from_secs(1), || solana_client.get_health())
+    async fn await_trezoa_to_startup(trezoa_client: &RpcClient) {
+        await_for(10, Duration::from_secs(1), || trezoa_client.get_health())
             .await
             .unwrap();
     }
 
-    async fn airdop(solana_client: &RpcClient, pubkeys: &[Pubkey]) {
+    async fn airdop(trezoa_client: &RpcClient, pubkeys: &[Pubkey]) {
         let mut signatures = Vec::new();
 
         for pubkey in pubkeys {
-            let signature = solana_client.request_airdrop(&pubkey, 20000000 * 10000).await.unwrap();
+            let signature = trezoa_client.request_airdrop(&pubkey, 20000000 * 10000).await.unwrap();
             signatures.push(signature);
         }
 
         for signature in signatures {
-            while !(solana_client.confirm_transaction(&signature).await.unwrap()) {
+            while !(trezoa_client.confirm_transaction(&signature).await.unwrap()) {
                 tokio::time::sleep(Duration::from_secs(1)).await;
             }
         }

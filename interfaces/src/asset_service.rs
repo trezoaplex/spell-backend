@@ -1,8 +1,8 @@
 use entities::dto::AssetMintStatus;
 use entities::l2::{AssetSorting, L2Asset, PublicKey};
 use serde::{Deserialize, Serialize};
-use solana_sdk::signature::Signature;
-use solana_sdk::transaction::Transaction;
+use trezoa_sdk::signature::Signature;
+use trezoa_sdk::transaction::Transaction;
 use thiserror::Error;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -72,7 +72,7 @@ pub trait AssetService {
     async fn fetch_metadata(&self, asset_pubkey: PublicKey) -> anyhow::Result<Option<String>>;
 
     /// Fetches existing L2 assets by owner.
-    /// This specification was used for implementation:
+    /// This specification was used for itplementation:
     ///
     /// https://docs.extrnode.com/das_api/get_assets_by_owner
     ///

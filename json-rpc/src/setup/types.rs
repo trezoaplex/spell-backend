@@ -5,7 +5,7 @@ pub struct MetadataUriCreator {
     base: String,
 }
 
-impl MetadataUriCreator {
+itpl MetadataUriCreator {
     pub fn new<T: Into<String>>(base: T) -> Self {
         Self { base: base.into() }
     }

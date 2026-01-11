@@ -20,7 +20,7 @@ pub enum DasApiError {
     PageTooBig(u32),
 }
 
-impl From<DasApiError> for JsonRpcError {
+itpl From<DasApiError> for JsonRpcError {
     fn from(value: DasApiError) -> Self {
         match value {
             DasApiError::NoDataFoundError => Self {

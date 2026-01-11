@@ -8,8 +8,8 @@ use interfaces::{
     l1_service::{L1Service, ParsedMintIxInfo},
     l2_storage::{Bip44DerivationSequence, DerivationValues, L2Storage, L2StorageError},
 };
-use solana_sdk::{pubkey::Pubkey, signature::Signature};
-use solana_sdk::{signer::Signer, transaction::Transaction};
+use trezoa_sdk::{pubkey::Pubkey, signature::Signature};
+use trezoa_sdk::{signer::Signer, transaction::Transaction};
 use std::sync::Arc;
 use std::time::Duration;
 use std::{future::Future, str::FromStr};
@@ -18,7 +18,7 @@ use util::publickey::PublicKeyExt;
 use util::{hd_wallet::HdWalletProducer, nft_json::validate_metadata_contains_uris};
 
 #[derive(Clone)]
-pub struct AssetServiceImpl {
+pub struct AssetServiceItpl {
     pub wallet_producer: HdWalletProducer,
     pub derivation_sequence: Arc<dyn Bip44DerivationSequence + Sync + Send>,
     pub l2_storage: Arc<dyn L2Storage + Sync + Send>,
@@ -29,7 +29,7 @@ pub struct AssetServiceImpl {
 }
 
 #[async_trait::async_trait]
-impl AssetService for AssetServiceImpl {
+itpl AssetService for AssetServiceItpl {
     async fn create_asset(
         &self,
         metadata_json: &str,
@@ -237,7 +237,7 @@ impl AssetService for AssetServiceImpl {
     }
 }
 
-impl AssetServiceImpl {
+itpl AssetServiceItpl {
     const AWAIT_TIME_TO_CALL_BLOCKCHAIN: Duration = Duration::from_secs(10);
     const AMOUNT_OF_ATTEMPTS_TO_CALL_BLOCKCHAIN: u8 = 18;
 
@@ -313,13 +313,13 @@ impl AssetServiceImpl {
     async fn await_for_mint_status_and_save_it(
         signature: Signature,
         asset_pubkey: PublicKey,
-        solana_service: Arc<dyn L1Service + Sync + Send>,
+        trezoa_service: Arc<dyn L1Service + Sync + Send>,
         l2_storage: Arc<dyn L2Storage + Sync + Send>,
     ) -> anyhow::Result<()> {
         let asset_pubkey_as_str = asset_pubkey.to_string();
 
         for _ in 0..=Self::AMOUNT_OF_ATTEMPTS_TO_CALL_BLOCKCHAIN {
-            match solana_service.is_asset_minted(&signature).await {
+            match trezoa_service.is_asset_minted(&signature).await {
                 Ok(true) => {
                     info!("Successfully minted asset '{asset_pubkey_as_str}' in transaction '{signature}'.");
                     return l2_storage

@@ -29,7 +29,7 @@ pub enum EnvProfile {
 }
 
 #[derive(Debug, Deserialize, Clone)]
-pub struct SolanaCfg {
+pub struct TrezoaCfg {
     pub url: String,
 }
 
@@ -59,7 +59,7 @@ pub struct ObjStorageCfg {
     pub bucket_for_binary_assets: String,
 }
 
-impl fmt::Debug for ObjStorageCfg {
+itpl fmt::Debug for ObjStorageCfg {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("ObjStorage")
             .field("region", &self.region)
@@ -72,7 +72,7 @@ impl fmt::Debug for ObjStorageCfg {
     }
 }
 
-impl ObjStorageCfg {
+itpl ObjStorageCfg {
     pub async fn s3_client(&self) -> aws_sdk_s3::Client {
         let creds = aws_sdk_s3::config::Credentials::new(
             self.access_key_id.as_ref().unwrap(),
@@ -102,7 +102,7 @@ pub struct DatabaseCfg {
     pub log_level: String,
 }
 
-impl fmt::Debug for DatabaseCfg {
+itpl fmt::Debug for DatabaseCfg {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("DatabaseCfg")
             .field("connection_url", &mask_url_passwd(&self.connection_url))
@@ -133,19 +133,19 @@ pub struct Settings {
     pub json_rpc_server: JsonRpc,
     pub obj_storage: ObjStorageCfg,
     pub database: DatabaseCfg,
-    pub solana: SolanaCfg,
+    pub trezoa: TrezoaCfg,
     pub secrets: SecretsCfg,
     pub env: String,
 }
 
-impl Settings {
+itpl Settings {
     pub fn for_env(env_name: &str) -> Result<Self, ConfigError> {
         Settings::load(Some(env_name), None)
     }
 
     /// This method should be used for production.
     /// It loads application configuration based on the environment variables.
-    #[allow(clippy::should_implement_trait)]
+    #[allow(clippy::should_itplement_trait)]
     pub fn default() -> Result<Self, ConfigError> {
         Settings::load(None, None)
     }
@@ -180,7 +180,7 @@ impl Settings {
 
     pub fn master_key_seed(&self) -> Vec<u8> {
         let mnemonic = resolve_value_source(&self.secrets.master_mnemonic);
-        solana_sdk::signature::generate_seed_from_seed_phrase_and_passphrase(&mnemonic, "")
+        trezoa_sdk::signature::generate_seed_from_seed_phrase_and_passphrase(&mnemonic, "")
     }
 
     pub fn rest_api_keys(&self) -> ApiKeys {

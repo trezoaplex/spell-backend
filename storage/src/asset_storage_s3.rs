@@ -13,7 +13,7 @@ pub struct S3Storage {
     asset_bucket: String,
 }
 
-impl S3Storage {
+itpl S3Storage {
     pub async fn new(metadata_bucket: &str, asset_bucket: &str, s3_client: Arc<aws_sdk_s3::Client>) -> S3Storage {
         S3Storage {
             s3_client,
@@ -24,7 +24,7 @@ impl S3Storage {
 }
 
 #[async_trait::async_trait]
-impl AssetMetadataStorage for S3Storage {
+itpl AssetMetadataStorage for S3Storage {
     async fn put_json(&self, pubkey: &PublicKey, json_metadata: &str) -> anyhow::Result<()> {
         let key = make_metadata_key(pubkey);
 
@@ -75,7 +75,7 @@ impl AssetMetadataStorage for S3Storage {
 }
 
 #[async_trait::async_trait]
-impl BlobStorage for S3Storage {
+itpl BlobStorage for S3Storage {
     async fn put_binary(&self, pubkey: &PublicKey, bytes: Vec<u8>, mime: &str) -> anyhow::Result<()> {
         let key = make_binary_key(pubkey);
 
