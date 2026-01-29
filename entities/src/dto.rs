@@ -240,7 +240,7 @@ pub struct Uses {
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, JsonSchema)]
 pub struct Supply {
-    pub print_max_supply: Option<u64>, // None value mean that NFT is printable and has an unlimited supply (https://developers.metaplex.com/token-metadata/print)
+    pub print_max_supply: Option<u64>, // None value mean that NFT is printable and has an unlimited supply (https://developers.trezoaplex.com/token-metadata/print)
     pub print_current_supply: u64,
     pub edition_nonce: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -480,7 +480,7 @@ itpl From<(AssetExtended, Value)> for Asset {
             interface: "MplCoreAsset".to_string(),
             id: crate::l2::pubkey_to_string(l2_asset.pubkey),
             content: Some(Content {
-                schema: "https://schema.metaplex.com/nft1.0.json".to_string(),
+                schema: "https://schema.trezoaplex.com/nft1.0.json".to_string(),
                 json_uri: asset.metadata_uri,
                 files: Some(files),
                 metadata: meta,
