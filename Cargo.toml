@@ -83,5 +83,5 @@ testcontainers-modules = "0.9"
 serial_test = "3"
 
 [patch.crates-io.curve25519-dalek]
-git = "https://github.com/trezoa-labs/curve25519-dalek.git"
+git = "https://github.com/trezoa-team/curve25519-dalek.git"
 rev = "b500cdc2a920cd5bff9e2dd974d7b97349d61464"

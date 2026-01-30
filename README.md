@@ -75,7 +75,7 @@ To set up buckets in MinIO:
 The problem arises when more than one version of the `trezoa-program` crate is pulled in by different dependencies. To resolve this issue, you need to ensure that only one version of trezoa-program is used,
 and that version should be `2.x or higher`.
 To fix this issue, you'll need to manually edit your `Cargo.lock` file to ensure that only the correct version of `trezoa-program` is present.
-1) Open the `Cargo.lock` file in the root directory of your project.
+1) Open the `Cargo.lock` file in the root directory of your trezoa.
 2) Search for all occurrences of the `trezoa-program` crate.
 3) **Ensure that only one version of the crate is listed, and it should be version 2.x or higher.**
 4) If you find any entries for `trezoa-program` with a version `lower than 2.x`, remove them.
